@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>彩色と音色 様へのご提案 | Kairos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15151f;
+    --paper:#f6f3ee;
+    --paper-dim:#ece8e0;
+    --coral:#ff6b6b;
+    --turquoise:#36c2b4;
+    --yellow:#ffc94d;
+    --violet:#6c5ce7;
+    --navy:#141420;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Noto Sans JP',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.85;
+    font-weight:400;
+  }
+  h1,h2,h3{
+    font-family:'Zen Kaku Gothic New','Space Grotesk',sans-serif;
+    font-weight:900;
+    letter-spacing:.02em;
+  }
+  .eyebrow{
+    font-family:'Space Grotesk',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.22em;
+    font-size:.72rem;
+    font-weight:500;
+  }
+  a{color:inherit;}
+  section{
+    padding:7rem 6vw;
+  }
+  @media(max-width:720px){
+    section{padding:4.5rem 6vw;}
+  }
+  .wrap{max-width:1080px;margin:0 auto;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:6rem 6vw 4rem;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 85% 12%, rgba(255,107,107,.18), transparent 45%),
+      radial-gradient(circle at 10% 85%, rgba(108,92,231,.16), transparent 50%),
+      var(--paper);
+  }
+  .dots{
+    display:flex;
+    gap:.6rem;
+    margin-bottom:2.2rem;
+  }
+  .dot{
+    width:14px;height:14px;border-radius:50%;
+  }
+  .dot:nth-child(1){background:var(--coral);}
+  .dot:nth-child(2){background:var(--turquoise);}
+  .dot:nth-child(3){background:var(--yellow);}
+  .dot:nth-child(4){background:var(--violet);}
+  .dot:nth-child(5){background:var(--navy);}
+
+  .hero .eyebrow{color:var(--violet);margin-bottom:1rem;}
+  .hero h1{
+    font-size:clamp(2.1rem,5.4vw,4rem);
+    line-height:1.35;
+    max-width:14ch;
+    color:var(--navy);
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(100deg,var(--coral),var(--violet));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero p.lead{
+    margin-top:1.8rem;
+    max-width:46ch;
+    font-size:1.05rem;
+    color:#4a4a55;
+  }
+  .hero .badge{
+    display:inline-block;
+    margin-top:2.4rem;
+    padding:.6rem 1.3rem;
+    border:1px solid var(--navy);
+    border-radius:999px;
+    font-size:.85rem;
+    font-weight:500;
+    width:fit-content;
+  }
+
+  .equalizer{
+    position:absolute;
+    right:5vw;
+    bottom:6vh;
+    display:flex;
+    align-items:flex-end;
+    gap:7px;
+    height:140px;
+    opacity:.85;
+  }
+  .equalizer span{
+    width:9px;
+    border-radius:4px;
+    display:block;
+    animation:bounce 1.6s ease-in-out infinite;
+  }
+  .equalizer span:nth-child(1){background:var(--coral);height:40%;animation-delay:.1s;}
+  .equalizer span:nth-child(2){background:var(--yellow);height:70%;animation-delay:.3s;}
+  .equalizer span:nth-child(3){background:var(--turquoise);height:100%;animation-delay:.5s;}
+  .equalizer span:nth-child(4){background:var(--violet);height:55%;animation-delay:.2s;}
+  .equalizer span:nth-child(5){background:var(--coral);height:85%;animation-delay:.7s;}
+  .equalizer span:nth-child(6){background:var(--turquoise);height:35%;animation-delay:.4s;}
+  @keyframes bounce{
+    0%,100%{transform:scaleY(.4);}
+    50%{transform:scaleY(1);}
+  }
+  @media(max-width:720px){
+    .equalizer{display:none;}
+  }
+
+  /* ---------- UNDERSTANDING ---------- */
+  .understand{
+    background:var(--paper-dim);
+  }
+  .understand .eyebrow{color:var(--coral);}
+  .understand h2{
+    font-size:clamp(1.6rem,3.6vw,2.4rem);
+    margin-top:.8rem;
+    color:var(--navy);
+    max-width:18ch;
+  }
+  .quote-card{
+    margin-top:3rem;
+    background:var(--paper);
+    border-left:5px solid var(--violet);
+    padding:2rem 2.2rem;
+    border-radius:4px;
+    font-size:.98rem;
+    color:#4a4a55;
+  }
+  .quote-card p{margin-bottom:.8rem;}
+  .understand-note{
+    margin-top:2.6rem;
+    font-size:1.02rem;
+    max-width:62ch;
+    color:#2c2c38;
+  }
+  .understand-note strong{
+    background:linear-gradient(transparent 60%, var(--yellow) 60%);
+  }
+
+  /* ---------- VALUE ---------- */
+  .value .eyebrow{color:var(--turquoise);}
+  .value h2{
+    font-size:clamp(1.6rem,3.6vw,2.4rem);
+    margin-top:.8rem;
+    color:var(--navy);
+  }
+  .cards{
+    margin-top:3.2rem;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:1.6rem;
+  }
+  .card{
+    background:#fff;
+    border-radius:14px;
+    padding:2rem 1.7rem;
+    box-shadow:0 10px 30px -18px rgba(20,20,32,.25);
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";
+    position:absolute;
+    top:0;left:0;right:0;
+    height:6px;
+  }
+  .card:nth-child(1)::before{background:var(--coral);}
+  .card:nth-child(2)::before{background:var(--turquoise);}
+  .card:nth-child(3)::before{background:var(--yellow);}
+  .card:nth-child(4)::before{background:var(--violet);}
+  .card:nth-child(5)::before{background:var(--navy);}
+  .card .icon{
+    width:44px;height:44px;
+    border-radius:10px;
+    margin-bottom:1.3rem;
+    position:relative;
+  }
+  .card:nth-child(1) .icon{background:rgba(255,107,107,.15);}
+  .card:nth-child(2) .icon{background:rgba(54,194,180,.15);}
+  .card:nth-child(3) .icon{background:rgba(255,201,77,.2);}
+  .card:nth-child(4) .icon{background:rgba(108,92,231,.15);}
+  .card:nth-child(5) .icon{background:rgba(20,20,32,.08);}
+  .card .icon::after{
+    content:"";
+    position:absolute;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    width:18px;height:18px;
+    border-radius:50%;
+  }
+  .card:nth-child(1) .icon::after{background:var(--coral);}
+  .card:nth-child(2) .icon::after{background:var(--turquoise);}
+  .card:nth-child(3) .icon::after{background:var(--yellow);}
+  .card:nth-child(4) .icon::after{background:var(--violet);}
+  .card:nth-child(5) .icon::after{background:var(--navy);border-radius:4px;}
+  .card h3{
+    font-size:1.08rem;
+    margin-bottom:.7rem;
+    color:var(--navy);
+  }
+  .card p{
+    font-size:.92rem;
+    color:#55555f;
+  }
+
+  /* ---------- FLOW ---------- */
+  .flow{
+    background:var(--navy);
+    color:#f1efe9;
+  }
+  .flow .eyebrow{color:var(--yellow);}
+  .flow h2{
+    font-size:clamp(1.6rem,3.6vw,2.4rem);
+    margin-top:.8rem;
+  }
+  .timeline{
+    margin-top:3.4rem;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1.4rem;
+  }
+  @media(max-width:860px){
+    .timeline{grid-template-columns:1fr;}
+  }
+  .step{
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:14px;
+    padding:1.8rem 1.5rem;
+    position:relative;
+  }
+  .step .num{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:2.2rem;
+    font-weight:700;
+    opacity:.35;
+  }
+  .step h3{
+    margin-top:.6rem;
+    font-size:1.05rem;
+    font-family:'Zen Kaku Gothic New',sans-serif;
+  }
+  .step:nth-child(1) .num{color:var(--coral);}
+  .step:nth-child(2) .num{color:var(--turquoise);}
+  .step:nth-child(3) .num{color:var(--yellow);}
+  .step:nth-child(4) .num{color:var(--violet);}
+  .step p{
+    margin-top:.6rem;
+    font-size:.88rem;
+    color:#cfcdd8;
+  }
+
+  /* ---------- CLOSING ---------- */
+  .closing{
+    text-align:center;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,107,107,.15), transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(54,194,180,.15), transparent 50%),
+      var(--paper);
+  }
+  .closing .dots{justify-content:center;margin:0 auto 1.6rem;}
+  .closing h2{
+    font-size:clamp(1.8rem,4vw,2.8rem);
+    color:var(--navy);
+    max-width:18ch;
+    margin:0 auto 1.4rem;
+  }
+  .closing p.lead{
+    max-width:50ch;
+    margin:0 auto 2.6rem;
+    color:#4a4a55;
+  }
+  .cta-btn{
+    display:inline-block;
+    padding:1.05rem 2.6rem;
+    background:var(--navy);
+    color:#fff;
+    border-radius:999px;
+    font-weight:700;
+    text-decoration:none;
+    font-size:1rem;
+    letter-spacing:.03em;
+    transition:transform .25s ease, box-shadow .25s ease;
+    box-shadow:0 14px 30px -14px rgba(20,20,32,.5);
+  }
+  .cta-btn:hover{
+    transform:translateY(-3px);
+  }
+  .closing .sign{
+    margin-top:3.6rem;
+    font-size:.85rem;
+    color:#7a7a85;
+    font-family:'Space Grotesk',sans-serif;
+    letter-spacing:.08em;
+  }
+
+  footer{
+    text-align:center;
+    padding:2.4rem;
+    font-size:.78rem;
+    color:#8d8d97;
+    background:var(--paper-dim);
+    font-family:'Space Grotesk',sans-serif;
+    letter-spacing:.04em;
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="dots">
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+  </div>
+  <p class="eyebrow">Proposal for 彩色と音色</p>
+  <h1>色を彩り、<br><em>音を奏でる</em>、<br>その続きを、ご一緒に。</h1>
+  <p class="lead">Instagram・Web広告を通じて、世界をもっと鮮やかに届けている彩色と音色様へ。Kairosより、デザイン制作パートナーとしてのご提案です。</p>
+  <span class="badge">Kairos｜Web制作・システム開発チームからのご提案</span>
+
+  <div class="equalizer">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+</section>
+
+<section class="understand">
+  <div class="wrap">
+    <p class="eyebrow">Understanding</p>
+    <h2>素材は揃っている。足りないのは、<br>信頼できる「手」。</h2>
+
+    <div class="quote-card">
+      <p>「素材（テキスト原案・参考イメージ）はこちらで準備しますので、デザイン制作に専念していただけます。」</p>
+      <p>「実務経験の長さよりも、成長意欲や丁寧なコミュニケーションを重視します。」</p>
+    </div>
+
+    <p class="understand-note">
+      募集文を拝見して感じたのは、彩色と音色様が単なる外注先ではなく、<strong>長く併走できるパートナー</strong>を探しているということです。Instagram投稿からLPのファーストビューまで、飲食・旅行・美容という移ろいやすいトレンドの中で、毎回ブランドの"色"と"音"を一貫して鳴らし続ける──それには、継続的に関わり、トンマナを体に馴染ませてくれる相手が必要だと理解しています。Kairosは、その役割を丁寧に、そして長く担いたいと考えています。
+    </p>
+  </div>
+</section>
+
+<section class="value">
+  <div class="wrap">
+    <p class="eyebrow">What Kairos Offers</p>
+    <h2>Kairosがご提供できる価値</h2>
+
+    <div class="cards">
+      <div class="card">
+        <div class="icon"></div>
+        <h3>ツールを問わない制作対応力</h3>
+        <p>Canva・Photoshop・Illustratorいずれにも対応。1080×1080のカルーセルから広告バナー、LPビジュアルまで、用途に合わせた最適な作り方を選びます。</p>
+      </div>
+      <div class="card">
+        <div class="icon"></div>
+        <h3>多ジャンルへの感度</h3>
+        <p>飲食・旅行・美容・ライフスタイル──トレンドが移ろうジャンルでも、ターゲットの気分に寄り添った配色・構図を提案します。</p>
+      </div>
+      <div class="card">
+        <div class="icon"></div>
+        <h3>素材を活かす編集力</h3>
+        <p>ご用意いただくテキスト原案・参考イメージを土台に、情報の優先順位を整理し、伝わる1枚に仕上げます。ゼロから作らせる負担はかけません。</p>
+      </div>
+      <div class="card">
+        <div class="icon"></div>
+        <h3>報連相を大切にする運用</h3>
+        <p>納期厳守はもちろん、制作途中の進捗共有やラフ確認を挟み、「出てから驚く」ズレを防ぎます。気持ちよくやり取りできる関係を重視します。</p>
+      </div>
+      <div class="card">
+        <div class="icon"></div>
+        <h3>育てる前提のご提案</h3>
+        <p>初回から完璧を目指すのではなく、フィードバックを重ねて精度を上げる前提で動きます。長期的に伸びていくパートナーシップを設計します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flow">
+  <div class="wrap">
+    <p class="eyebrow">How We Start</p>
+    <h2>進め方のイメージ</h2>
+
+    <div class="timeline">
+      <div class="step">
+        <div class="num">01</div>
+        <h3>ヒアリング</h3>
+        <p>ブランドのトンマナ、既存の投稿・広告の傾向、優先ジャンルをすり合わせます。</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3>トライアル制作</h3>
+        <p>まずは小さく、Instagram投稿画像1〜2点から着手。作り方の相性を確認します。</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h3>フィードバック反映</h3>
+        <p>修正の意図を言語化しながら、彩色と音色様らしい"型"を一緒に固めていきます。</p>
+      </div>
+      <div class="step">
+        <div class="num">04</div>
+        <h3>継続パートナー化</h3>
+        <p>広告バナー・LPビジュアルへと対応範囲を広げ、安定した制作体制を築きます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <div class="dots">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    </div>
+    <h2>まずは一枚、ご一緒に作らせてください。</h2>
+    <p class="lead">小さなトライアルから始め、信頼を積み重ねていくご提案です。彩色と音色様のプロモーションを、長く支えるパートナーとしてお力になれれば幸いです。</p>
+    <a href="#" class="cta-btn">Kairosにメッセージを送る</a>
+    <p class="sign">KAIROS — WEB & SYSTEM DESIGN TEAM</p>
+  </div>
+</section>
+
+<footer>
+  © Kairos — Proposal document for 彩色と音色
+</footer>
+
+</body>
+</html>
